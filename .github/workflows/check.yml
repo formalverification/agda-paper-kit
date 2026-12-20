@@ -1,0 +1,60 @@
+# =============================================================================
+# File: .github/workflows/check.yml
+#
+# The gate, on a runner that starts empty: the plan's lint and the
+# repository's tests, by `make check` inside the dev shell, exactly as a
+# reader runs them.
+#
+# Design notes.
+#
+#   +  `nix develop --ignore-environment` drops the runner's own environment,
+#      so the job resolves python3, make, git and gh from the flake alone; a
+#      tool the shell lost would fail here rather than be found on the
+#      runner's PATH.  "Show the toolchain" prints where each one comes from.
+#   +  No cache is read or written: no Cachix and no actions/cache, so every
+#      run builds from nothing but cache.nixos.org, as a stranger's first
+#      check does, and no run can leave anything for the next.
+#   +  The token is read-only (`contents: read`), and the checkout does not
+#      keep it in the clone (`persist-credentials: false`): no step needs it.
+# =============================================================================
+
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: make check in the dev shell
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Install Nix
+        uses: cachix/install-nix-action@v31
+
+      - name: Show the toolchain
+        run: |
+          set -euxo pipefail
+          nix develop --ignore-environment --command \
+            bash -c 'type -a python3 make git gh gh-project-lint; python3 --version'
+
+      - name: make check
+        run: |
+          set -euxo pipefail
+          nix develop --ignore-environment --command make check
