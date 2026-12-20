@@ -1,0 +1,30 @@
+# =============================================================================
+# File: .gitignore
+#
+# Build products and editor files.  No rule here starts with "!": a negated
+# pattern outranks the exclusions a contributor's own tools write to
+# .git/info/exclude, and would bring their files into `git status`.
+# =============================================================================
+
+# -- Nix -----------------------------------------------------------------------
+/result
+/result-*
+.direnv/
+
+# -- Python --------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+
+# -- Editors and the operating system ------------------------------------------
+*~
+.#*
+\#*\#
+*.swp
+*.swo
+.DS_Store
+.vscode/
+.idea/
+
+# -- Merge leftovers -----------------------------------------------------------
+*.orig
+*.rej
