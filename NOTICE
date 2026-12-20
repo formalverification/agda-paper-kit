@@ -1,0 +1,28 @@
+agda-paper-kit
+Copyright 2026 William DeMeo
+
+The code of this repository is licensed under the Apache License 2.0
+(LICENSE).  The documentation (README.md, CONTRIBUTING.md and the Markdown
+files under docs/) is licensed under the Creative Commons Attribution 4.0
+International License (LICENSES/CC-BY-4.0.txt).
+
+Taken from other works: nothing yet.  The first tools will come from
+ualib/agda-deans-problem (https://github.com/ualib/agda-deans-problem) and
+ualib/agda-lattices (https://github.com/ualib/agda-lattices), both under the
+Apache License 2.0.  When a file comes from another work, this file will
+name it, its source at a commit, and the part of the source's NOTICE that
+pertains to it, and the file will keep its notices and say what was
+changed.
+
+The files under templates/:
+
+The files under the directory templates/ of this repository are licensed
+under the Zero-Clause BSD License (SPDX identifier 0BSD) as well as under
+the Apache License 2.0, at the choice of whoever uses them.  Under the
+Zero-Clause BSD License they may be copied, changed and used, in whole or
+in part, without any condition: a repository made from a template need
+carry no license, no notice and no attribution.  A contribution to a file
+under templates/ is made under both licenses.
+
+The text of the Zero-Clause BSD License, as it applies to those files, is
+at the end of LICENSE.
