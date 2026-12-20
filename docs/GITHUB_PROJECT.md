@@ -364,17 +364,11 @@ refer to these identifiers until GitHub numbers exist.
 
 <!-- BEGIN GENERATED: milestone-1 -->
 
-### Issue M1-1: The repository: its licenses, build, CI and plan
+### Issue M1-1: The repository: its licenses, build, CI and plan (#2)
 
-**Labels**: `milestone-1-repository`, `documentation`
+**Labels**: `documentation`, `milestone-1-repository`
 
-The setup pull request.  It gives the repository its licenses (the Apache
-License 2.0 for the code, CC-BY-4.0 for the documentation, and a permission
-for the files under `templates/` to be copied with no condition), a dev
-shell that pins Python 3.13, git, gh and the plan engine, the gate
-`make check` with the first tests of the repository's layout, one CI
-workflow, this plan, the README and the contributor's guide.  It holds no
-tool.
+The setup pull request.  It gives the repository its licenses (the Apache License 2.0 for the code, CC-BY-4.0 for the documentation, and a permission for the files under `templates/` to be copied with no condition), a dev shell that pins Python 3.13, git, gh and the plan engine, the gate `make check` with the first tests of the repository's layout, one CI workflow, this plan, the README and the contributor's guide.  It holds no tool.
 
 **Dependencies**: None.
 
@@ -386,45 +380,23 @@ Acceptance criteria are as follows:
 +  [ ] The wording of the permission for `templates/` is approved.
 +  [ ] After the merge, `make populate` creates the plan's labels, milestones and issues, and one `make update`, which rewrites the generated regions as GitHub stores the new issues, is committed on its own.
 
----
-
 <!-- END GENERATED: milestone-1 -->
 
 ## Milestone 2: The checks a companion carries
 
 <!-- BEGIN GENERATED: milestone-2 -->
 
-### Issue M2-1: The options check, as a command
+### Issue M2-1: The options check, as a command (#3)
 
 **Labels**: `milestone-2-companion-checks`, `tool`
 
-Without running Agda, check that every module of a development carries one
-options pragma, by default `{-# OPTIONS --without-K --exact-split --safe #-}`,
-as its only active `OPTIONS` pragma and ahead of its first declaration, and
-that its code holds no `postulate` and no pragma that switches a check off
-(`TERMINATING`, `NO_POSITIVITY_CHECK` and the others).  Agda's `--safe`
-refuses most of this when it runs; the check makes the claim visible without
-Agda, and it is what holds a module to `--exact-split`, which no importing
-module enforces.
+Without running Agda, check that every module of a development carries one options pragma, by default `{-# OPTIONS --without-K --exact-split --safe #-}`, as its only active `OPTIONS` pragma and ahead of its first declaration, and that its code holds no `postulate` and no pragma that switches a check off (`TERMINATING`, `NO_POSITIVITY_CHECK` and the others).  Agda's `--safe` refuses most of this when it runs; the check makes the claim visible without Agda, and it is what holds a module to `--exact-split`, which no importing module enforces.
 
-**What it takes**.  The source directory; the file name of the aggregator
-(the module that imports every other module of the development, which the
-build generates), which the check leaves out; the pragma, when it is not the
-default; and the directories, if any, whose modules may add
-`--lossy-unification` to it.
+**What it takes**.  The source directory; the file name of the aggregator (the module that imports every other module of the development, which the build generates), which the check leaves out; the pragma, when it is not the default; and the directories, if any, whose modules may add `--lossy-unification` to it.
 
-**What it gives**.  A command on the PATH of any dev shell that takes this
-repository as a flake input, and a flake app, with the exits of its source:
-0 with a one-line summary, 1 with each failure, and 2 for a directory that
-holds no module.
+**What it gives**.  A command on the PATH of any dev shell that takes this repository as a flake input, and a flake app, with the exits of its source: 0 with a one-line summary, 1 with each failure, and 2 for a directory that holds no module.
 
-**What it starts from**.  [`scripts/check-safety.sh`][safety] (141 lines)
-and its 30 cases in [`scripts/test-check-safety.sh`][safety-test] of
-ualib/agda-deans-problem at its tag `v0.1.1`.  The same script is in
-ualib/agda-lattices at `v0.3.0`, differing only in the aggregator's name.
-It moves as a shell script: under section 4 of the Apache License 2.0 it
-keeps its notices and says what was changed, and `NOTICE` names it and its
-source.
+**What it starts from**.  [`scripts/check-safety.sh`][safety] (141 lines) and its 30 cases in [`scripts/test-check-safety.sh`][safety-test] of ualib/agda-deans-problem at its tag `v0.1.1`.  The same script is in ualib/agda-lattices at `v0.3.0`, differing only in the aggregator's name.  It moves as a shell script: under section 4 of the Apache License 2.0 it keeps its notices and says what was changed, and `NOTICE` names it and its source.
 
 **Dependencies**: M1-1.
 
@@ -441,32 +413,17 @@ Acceptance criteria are as follows:
 
 ---
 
-### Issue M2-2: The names check, as a command
+### Issue M2-2: The names check, as a command (#4)
 
 **Labels**: `milestone-2-companion-checks`, `tool`
 
-In a companion, check that the README's table of results and the module
-that re-exports the paper's results list the same results in the same
-order, and that every name in the README's tables resolves in the module its
-row gives, by a probe file that Agda scope-checks.  Agda reports a name that
-a module does not export as a warning and still exits 0, so the check reads
-Agda's output, and a control probe, which names what a module does not
-export, must draw that warning first, so that the check is seen to see one.
-Then write the list of names it resolved, with the commit it checked, for a
-paper's tools to read (M5-2, M6-1).
+In a companion, check that the README's table of results and the module that re-exports the paper's results list the same results in the same order, and that every name in the README's tables resolves in the module its row gives, by a probe file that Agda scope-checks.  Agda reports a name that a module does not export as a warning and still exits 0, so the check reads Agda's output, and a control probe, which names what a module does not export, must draw that warning first, so that the check is seen to see one.  Then write the list of names it resolved, with the commit it checked, for a paper's tools to read (M5-2, M6-1).
 
-**What it takes**.  The README and the heading of its section of tables;
-the file of the module that re-exports the results; the control's module and
-a name that module does not export; and the `agda` to run, which is the
-companion's own.
+**What it takes**.  The README and the heading of its section of tables; the file of the module that re-exports the results; the control's module and a name that module does not export; and the `agda` to run, which is the companion's own.
 
-**What it gives**.  A command and a flake app, exiting 0 with a one-line
-summary, 1 with each failure, and 2 on an input it cannot read; and the list
-of resolved names, in a documented format.
+**What it gives**.  A command and a flake app, exiting 0 with a one-line summary, 1 with each failure, and 2 on an input it cannot read; and the list of resolved names, in a documented format.
 
-**What it starts from**.  [`scripts/check-paper.sh`][paper-check] (160
-lines) of ualib/agda-deans-problem at `v0.1.1`, which has no tests of its
-own, and the README's section "The paper's results and their names" there.
+**What it starts from**.  [`scripts/check-paper.sh`][paper-check] (160 lines) of ualib/agda-deans-problem at `v0.1.1`, which has no tests of its own, and the README's section "The paper's results and their names" there.
 
 **Dependencies**: M1-1.
 
@@ -481,21 +438,15 @@ Acceptance criteria are as follows:
 
 ---
 
-### Issue M2-3: ualib/agda-deans-problem runs the pinned checks
+### Issue M2-3: ualib/agda-deans-problem runs the pinned checks (#5)
 
 **Labels**: `milestone-2-companion-checks`, `upstream`
 
-The milestone's acceptance test, run where the checks came from.  A branch
-of ualib/agda-deans-problem takes this repository as a flake input and calls
-the two commands of M2-1 and M2-2 in place of `scripts/check-safety.sh` and
-`scripts/check-paper.sh`, which it deletes, with its own constants as
-arguments.
+The milestone's acceptance test, run where the checks came from.  A branch of ualib/agda-deans-problem takes this repository as a flake input and calls the two commands of M2-1 and M2-2 in place of `scripts/check-safety.sh` and `scripts/check-paper.sh`, which it deletes, with its own constants as arguments.
 
-**What it takes**.  This repository pinned at a commit of its main branch,
-since no release exists yet.
+**What it takes**.  This repository pinned at a commit of its main branch, since no release exists yet.
 
-**What it gives**.  A pull request in ualib/agda-deans-problem, opened as a
-draft.  M3-4 moves its pin to `v0.1.0`, and it merges then.
+**What it gives**.  A pull request in ualib/agda-deans-problem, opened as a draft.  M3-4 moves its pin to `v0.1.0`, and it merges then.
 
 **Dependencies**: M2-1, M2-2.
 
@@ -505,27 +456,17 @@ Acceptance criteria are as follows:
 +  [ ] The branch holds no copy of either script, and its README and `CONTRIBUTING.md` name the pinned commands.
 +  [ ] The companion's CI passes on the pull request.
 
----
-
 <!-- END GENERATED: milestone-2 -->
 
 ## Milestone 3: The first release
 
 <!-- BEGIN GENERATED: milestone-3 -->
 
-### Issue M3-1: The release procedure and its seven tests
+### Issue M3-1: The release procedure and its seven tests (#6)
 
 **Labels**: `milestone-3-first-release`, `release`
 
-Write down what a release of this repository is, and the seven tests every
-release must pass, in this repository's terms.  `RELEASING.md` gives the
-procedure, from a merged main branch to a tag, a GitHub release whose notes
-are `docs/releases/vX.Y.Z.md`, and a version DOI from Zenodo; and the rule
-for versions (before `v1.0.0`, a minor version adds a command or changes an
-argument, an output or an exit, and a patch version changes none of them).
-`CHANGELOG.md` has one entry per version, newest first, in three parts: what
-was added, what changed, and what a user must change, which says "nothing"
-when nothing.  `CITATION.cff` gives the metadata for citing the repository.
+Write down what a release of this repository is, and the seven tests every release must pass, in this repository's terms.  `RELEASING.md` gives the procedure, from a merged main branch to a tag, a GitHub release whose notes are `docs/releases/vX.Y.Z.md`, and a version DOI from Zenodo; and the rule for versions (before `v1.0.0`, a minor version adds a command or changes an argument, an output or an exit, and a patch version changes none of them).  `CHANGELOG.md` has one entry per version, newest first, in three parts: what was added, what changed, and what a user must change, which says "nothing" when nothing.  `CITATION.cff` gives the metadata for citing the repository.
 
 The seven tests are as follows:
 
@@ -537,10 +478,7 @@ The seven tests are as follows:
 6.  **The license**.  GitHub reports `Apache-2.0`; every top-level path falls under a license that the README names; and `NOTICE` names every file taken from another work, with its source.
 7.  **Defects and support**.  A form for defects asks for what a report needs (M3-2), and the README states the boundary of support.
 
-**What it starts from**.  The [`RELEASING.md`][lattices-releasing] of
-ualib/agda-lattices, written after its `v0.3.0` (at commit `d44e816`), and
-its `CHANGELOG.md`; and the [`CITATION.cff`][deans-cff] of
-ualib/agda-deans-problem at `v0.1.1`.
+**What it starts from**.  The [`RELEASING.md`][lattices-releasing] of ualib/agda-lattices, written after its `v0.3.0` (at commit `d44e816`), and its `CHANGELOG.md`; and the [`CITATION.cff`][deans-cff] of ualib/agda-deans-problem at `v0.1.1`.
 
 **Dependencies**: M1-1.
 
@@ -556,19 +494,11 @@ Acceptance criteria are as follows:
 
 ---
 
-### Issue M3-2: The contract of each command, and the form for defects
+### Issue M3-2: The contract of each command, and the form for defects (#7)
 
-**Labels**: `milestone-3-first-release`, `release`, `documentation`
+**Labels**: `documentation`, `milestone-3-first-release`, `release`
 
-State what a user may rely on, and how a user reports what fails.
-`docs/commands.md`, linked from the README, says for each command its
-arguments, what it prints, what each exit means, and what may change between
-versions.  A GitHub issue form for a defect asks for the version (a release,
-or a commit of the main branch), the command with its arguments, the version
-of Agda when the command runs Agda, what happened with the output, and what
-was expected.  The README states the boundary of support: best effort, with
-no promised time to an answer; the pinned versions of a release and no
-others; and the systems CI checks.
+State what a user may rely on, and how a user reports what fails.  `docs/commands.md`, linked from the README, says for each command its arguments, what it prints, what each exit means, and what may change between versions.  A GitHub issue form for a defect asks for the version (a release, or a commit of the main branch), the command with its arguments, the version of Agda when the command runs Agda, what happened with the output, and what was expected.  The README states the boundary of support: best effort, with no promised time to an answer; the pinned versions of a release and no others; and the systems CI checks.
 
 **Dependencies**: M1-1, M2-1, M2-2.
 
@@ -580,15 +510,11 @@ Acceptance criteria are as follows:
 
 ---
 
-### Issue M3-3: A stranger's run of the README
+### Issue M3-3: A stranger's run of the README (#8)
 
-**Labels**: `milestone-3-first-release`, `release`, `documentation`
+**Labels**: `documentation`, `milestone-3-first-release`, `release`
 
-A reader who has not worked on this repository, given only the README at a
-commit of the main branch and a machine with Nix and nothing else of the
-project's, runs the options check and the names check on
-ualib/agda-deans-problem at `v0.1.1`.  Two sittings: an AI assistant in a
-fresh session that is given nothing else, then a person.
+A reader who has not worked on this repository, given only the README at a commit of the main branch and a machine with Nix and nothing else of the project's, runs the options check and the names check on ualib/agda-deans-problem at `v0.1.1`.  Two sittings: an AI assistant in a fresh session that is given nothing else, then a person.
 
 **Dependencies**: M3-2.
 
@@ -599,16 +525,11 @@ Acceptance criteria are as follows:
 
 ---
 
-### Issue M3-4: The release v0.1.0
+### Issue M3-4: The release v0.1.0 (#9)
 
 **Labels**: `milestone-3-first-release`, `release`, `upstream`
 
-Release the two checks as `v0.1.0`, and move ualib/agda-deans-problem onto
-the tag.  A pull request prepares the release (the changelog's entry, the
-notes `docs/releases/v0.1.0.md`, the citation file), and the seven tests are
-run on it; the tag, the GitHub release and the connection to Zenodo are
-the maintainer's.  A pull request after the release records the version DOI
-in `CITATION.cff`.
+Release the two checks as `v0.1.0`, and move ualib/agda-deans-problem onto the tag.  A pull request prepares the release (the changelog's entry, the notes `docs/releases/v0.1.0.md`, the citation file), and the seven tests are run on it; the tag, the GitHub release and the connection to Zenodo are the maintainer's.  A pull request after the release records the version DOI in `CITATION.cff`.
 
 **Dependencies**: M2-3, M3-1, M3-3.
 
@@ -618,35 +539,21 @@ Acceptance criteria are as follows:
 +  [ ] The version DOI and the concept DOI resolve, and `CITATION.cff` on the main branch names both.
 +  [ ] The pull request of M2-3 pins `v0.1.0` and is merged, and the companion's `make check` prints the same two lines as before.
 
----
-
 <!-- END GENERATED: milestone-3 -->
 
 ## Milestone 4: The screen and the exit check
 
 <!-- BEGIN GENERATED: milestone-4 -->
 
-### Issue M4-1: The screen of a text
+### Issue M4-1: The screen of a text (#10)
 
 **Labels**: `milestone-4-exit-check`, `tool`
 
-Screen a text bound for a public repository (a file, a commit message, the
-body of an issue or of a pull request) against a list of patterns: the
-engine, without the list.  The pattern file's format is documented here.
-Each entry is an extended regular expression, matched without regard to
-case, in which a space matches any run of white space, a line break
-included; each says whether it applies to every text or to the source only,
-the source being the paths the user names; and the file may list allowed
-citations, each deleted from a text before the text is tested, so that a
-cited name that is also a pattern passes where it is cited.
+Screen a text bound for a public repository (a file, a commit message, the body of an issue or of a pull request) against a list of patterns: the engine, without the list.  The pattern file's format is documented here.  Each entry is an extended regular expression, matched without regard to case, in which a space matches any run of white space, a line break included; each says whether it applies to every text or to the source only, the source being the paths the user names; and the file may list allowed citations, each deleted from a text before the text is tested, so that a cited name that is also a pattern passes where it is cited.
 
-**What it takes**.  The pattern file's path; the texts, as files or on
-standard input; and which paths are the source.
+**What it takes**.  The pattern file's path; the texts, as files or on standard input; and which paths are the source.
 
-**What it gives**.  A command that prints each hit as `path:line: text`, and
-exits 0 when every text is clean, 1 when there are hits, and 2 on every
-failure: no pattern file, a file with no pattern, a pattern that does not
-compile, or a text it cannot read.
+**What it gives**.  A command that prints each hit as `path:line: text`, and exits 0 when every text is clean, 1 when there are hits, and 2 on every failure: no pattern file, a file with no pattern, a pattern that does not compile, or a text it cannot read.
 
 **What it starts from**.  The specification above.
 
@@ -661,23 +568,15 @@ Acceptance criteria are as follows:
 
 ---
 
-### Issue M4-2: The exit check of a repository
+### Issue M4-2: The exit check of a repository (#11)
 
 **Labels**: `milestone-4-exit-check`, `tool`
 
-Search everything a repository shows for the screen's patterns (M4-1): the
-tree of every branch, tag and pull request's head; every path and message
-ever committed; and every text on GitHub (issues, pull requests, comments,
-reviews, releases and the repository's description).  It runs before a
-repository becomes public and before each tag.  A read that fails exits 2,
-so that an error is never a pass.
+Search everything a repository shows for the screen's patterns (M4-1): the tree of every branch, tag and pull request's head; every path and message ever committed; and every text on GitHub (issues, pull requests, comments, reviews, releases and the repository's description).  It runs before a repository becomes public and before each tag.  A read that fails exits 2, so that an error is never a pass.
 
-**What it takes**.  A clone of the repository, its name on GitHub, and the
-pattern file.
+**What it takes**.  A clone of the repository, its name on GitHub, and the pattern file.
 
-**What it gives**.  A command that prints each hit with its place (the ref
-and path, the commit, or the issue and comment) and exits 0, 1 or 2 as the
-screen does.
+**What it gives**.  A command that prints each hit with its place (the ref and path, the commit, or the issue and comment) and exits 0, 1 or 2 as the screen does.
 
 **What it starts from**.  The specification above.
 
@@ -691,17 +590,11 @@ Acceptance criteria are as follows:
 
 ---
 
-### Issue M4-3: The pre-push hook
+### Issue M4-3: The pre-push hook (#12)
 
 **Labels**: `milestone-4-exit-check`, `tool`
 
-A hook that Git runs before every push: the screen (M4-1) over everything
-the push sends, which is each pushed commit's message, author and committer,
-every text file it adds or changes and their paths, the name of the remote
-ref, and the text of an annotated tag.  It refuses the push on a hit, and
-when a tool it needs is missing or fails.  A command installs it into a
-checkout's common git directory, so that every worktree of the checkout has
-it.
+A hook that Git runs before every push: the screen (M4-1) over everything the push sends, which is each pushed commit's message, author and committer, every text file it adds or changes and their paths, the name of the remote ref, and the text of an annotated tag.  It refuses the push on a hit, and when a tool it needs is missing or fails.  A command installs it into a checkout's common git directory, so that every worktree of the checkout has it.
 
 **What it takes**.  The pattern file's path, and which paths are the source.
 
@@ -714,45 +607,23 @@ Acceptance criteria are as follows:
 +  [ ] Tests with a local bare remote: a push with a planted word in each place is refused; a clean push is accepted; a push with no pattern file is refused.
 +  [ ] The README says how to install the hook and how to name the pattern file.
 
----
-
 <!-- END GENERATED: milestone-4 -->
 
 ## Milestone 5: The claims inventory
 
 <!-- BEGIN GENERATED: milestone-5 -->
 
-### Issue M5-1: The schema of a claims inventory, and its validator
+### Issue M5-1: The schema of a claims inventory, and its validator (#13)
 
-**Labels**: `milestone-5-inventory`, `tool`, `documentation`
+**Labels**: `documentation`, `milestone-5-inventory`, `tool`
 
-Document the format of a claims inventory, and write the validator that
-refuses an inventory that breaks it.  An inventory has one row for each
-claim of a paper, in the paper's order, with the section, the place and its
-label, the kind (theorem, lemma, remark and the others), the claim, its
-status, the Agda names that check it grouped by module, and a note.  The
-statuses are F (checked as stated), P (checked in part: a narrower form, one
-direction, or a hypothesis taken as an argument), N (in prose only) and E
-(computed by a search and not checked).  The schema also says what counts
-as a claim; for a claim that is not checked, which evidence it has (a proof
-on paper, a cited claim with its source, a statement in Agda without a
-proof, a conjecture, or a computation with the command that reruns it); and
-what a checked proof assumes, a column that the assumptions report planned
-for agda-native-air would fill and that is written by hand until then.  A
-result is a claim of the kind theorem, lemma, corollary or proposition, and
-is stated by exactly one Agda name.
+Document the format of a claims inventory, and write the validator that refuses an inventory that breaks it.  An inventory has one row for each claim of a paper, in the paper's order, with the section, the place and its label, the kind (theorem, lemma, remark and the others), the claim, its status, the Agda names that check it grouped by module, and a note.  The statuses are F (checked as stated), P (checked in part: a narrower form, one direction, or a hypothesis taken as an argument), N (in prose only) and E (computed by a search and not checked).  The schema also says what counts as a claim; for a claim that is not checked, which evidence it has (a proof on paper, a cited claim with its source, a statement in Agda without a proof, a conjecture, or a computation with the command that reruns it); and what a checked proof assumes, a column that the assumptions report planned for agda-native-air would fill and that is written by hand until then.  A result is a claim of the kind theorem, lemma, corollary or proposition, and is stated by exactly one Agda name.
 
 **What it takes**.  An inventory file.
 
-**What it gives**.  The schema's page under `docs/`; a validator that refuses
-a malformed row (an unknown status or kind, a result without exactly one
-Agda name, an F or P row without a name, an N or E row with one) and a table
-of counts that disagrees with the rows; and a worked example.
+**What it gives**.  The schema's page under `docs/`; a validator that refuses a malformed row (an unknown status or kind, a result without exactly one Agda name, an F or P row without a name, an N or E row with one) and a table of counts that disagrees with the rows; and a worked example.
 
-**What it starts from**.  The two tables of the section "The formal
-development" of arXiv:2611.18541v2, which count its 108 claims as 91 F, 6 P,
-7 N and 4 E, and the README's tables of ualib/agda-deans-problem at
-`v0.1.0`, the tag the paper names.
+**What it starts from**.  The two tables of the section "The formal development" of arXiv:2611.18541v2, which count its 108 claims as 91 F, 6 P, 7 N and 4 E, and the README's tables of ualib/agda-deans-problem at `v0.1.0`, the tag the paper names.
 
 **Dependencies**: M1-1.
 
@@ -765,26 +636,17 @@ Acceptance criteria are as follows:
 
 ---
 
-### Issue M5-2: The generator of a paper's tables
+### Issue M5-2: The generator of a paper's tables (#14)
 
 **Labels**: `milestone-5-inventory`, `tool`
 
-From an inventory (M5-1), the build's label file (the `.aux` file LaTeX
-writes) and the list of names that the names check resolved (M2-2), write
-the paper's table of claims by section and status, its table of names, and
-the share checked, as LaTeX.  Keep the refusals: a label the build does not
-have, or whose printed number differs; counts that disagree; and a name the
-list does not hold.
+From an inventory (M5-1), the build's label file (the `.aux` file LaTeX writes) and the list of names that the names check resolved (M2-2), write the paper's table of claims by section and status, its table of names, and the share checked, as LaTeX.  Keep the refusals: a label the build does not have, or whose printed number differs; counts that disagree; and a name the list does not hold.
 
-**What it takes**.  The inventory, the `.aux` file, the list of names, and
-the label of each table to write.
+**What it takes**.  The inventory, the `.aux` file, the list of names, and the label of each table to write.
 
-**What it gives**.  A command that writes the tables, or refuses with each
-disagreement and exits 1.
+**What it gives**.  A command that writes the tables, or refuses with each disagreement and exits 1.
 
-**What it starts from**.  The tables `tab:by-section` and `tab:names` in
-`sections/10-formal.tex` of the source of arXiv:2611.18541v2, which were
-written by hand.
+**What it starts from**.  The tables `tab:by-section` and `tab:names` in `sections/10-formal.tex` of the source of arXiv:2611.18541v2, which were written by hand.
 
 **Dependencies**: M2-2, M5-1.
 
@@ -794,35 +656,23 @@ Acceptance criteria are as follows:
 +  [ ] Each refusal has a test.
 +  [ ] The standard library only.
 
----
-
 <!-- END GENERATED: milestone-5 -->
 
 ## Milestone 6: The dependency figure of a theorem
 
 <!-- BEGIN GENERATED: milestone-6 -->
 
-### Issue M6-1: The graph of a proof, and its figure
+### Issue M6-1: The graph of a proof, and its figure (#15)
 
 **Labels**: `milestone-6-figure`, `tool`, `upstream`
 
-From the graph between definitions that the assumptions report planned for
-agda-native-air will give for a development, compute the definitions that a
-chosen proof reaches; contract them to a graph between the paper's results,
-using the names that state and prove each result (the list of M2-2); take its
-transitive reduction; and write the figure's TikZ source.  Report each arrow
-with the line of the use that witnesses it.  The report is to be
-agda-native-air's work, read from Agda's own elaborated output rather than
-from names matched in the source.
+From the graph between definitions that the assumptions report planned for agda-native-air will give for a development, compute the definitions that a chosen proof reaches; contract them to a graph between the paper's results, using the names that state and prove each result (the list of M2-2); take its transitive reduction; and write the figure's TikZ source.  Report each arrow with the line of the use that witnesses it.  The report is to be agda-native-air's work, read from Agda's own elaborated output rather than from names matched in the source.
 
 **What it takes**.  The report, the proof to trace, and the list of names.
 
-**What it gives**.  A command that writes the figure's source and the
-report of its arrows.
+**What it gives**.  A command that writes the figure's source and the report of its arrows.
 
-**What it starts from**.  The figures `figures/dependencies.tex` and
-`figures/dependencies-preliminaries.tex` of the source of
-arXiv:2611.18541v2, which draw what the proof of its Theorem H uses.
+**What it starts from**.  The figures `figures/dependencies.tex` and `figures/dependencies-preliminaries.tex` of the source of arXiv:2611.18541v2, which draw what the proof of its Theorem H uses.
 
 **Dependencies**: M2-2, and the assumptions report planned for agda-native-air.
 
@@ -834,21 +684,15 @@ Acceptance criteria are as follows:
 
 ---
 
-### Issue M6-2: The check of a dependency figure
+### Issue M6-2: The check of a dependency figure (#16)
 
 **Labels**: `milestone-6-figure`, `tool`
 
-Check a figure edited by hand against the graph of M6-1: every box is a
-result on the path, every arrow is a use, no arrow follows from two others,
-and every use between two drawn boxes is drawn; and a box in the style
-`narrow` (dashed, as `figures/style.tex` of the paper's source defines it) is
-exactly a result whose status in the inventory is P.  The same reduction
-checks a figure of a development's module imports against its import graph.
+Check a figure edited by hand against the graph of M6-1: every box is a result on the path, every arrow is a use, no arrow follows from two others, and every use between two drawn boxes is drawn; and a box in the style `narrow` (dashed, as `figures/style.tex` of the paper's source defines it) is exactly a result whose status in the inventory is P.  The same reduction checks a figure of a development's module imports against its import graph.
 
 **What it takes**.  The figure's source, the graph, and the inventory.
 
-**What it gives**.  A command that prints each disagreement with its reason
-and exits 1, or exits 0 with a summary.
+**What it gives**.  A command that prints each disagreement with its reason and exits 1, or exits 0 with a summary.
 
 **Dependencies**: M5-1, M6-1.
 
@@ -858,30 +702,19 @@ Acceptance criteria are as follows:
 +  [ ] A figure with a planted extra arrow, a missing arrow, an arrow implied by two others, and a box off the path each fails, with its reason.
 +  [ ] `figures/modules.tex` of the same source passes against the import graph of ualib/agda-deans-problem at `v0.1.0`.
 
----
-
 <!-- END GENERATED: milestone-6 -->
 
 ## Milestone 7: The templates
 
 <!-- BEGIN GENERATED: milestone-7 -->
 
-### Issue M7-1: The companion's template
+### Issue M7-1: The companion's template (#17)
 
 **Labels**: `milestone-7-templates`, `tool`
 
-`templates/companion/`: the start of a paper's Agda companion.  An Agda
-library whose flake pins the released libraries it builds on; a flake that
-pins this repository's tools at a tag; a `Makefile` whose `check` runs the
-options check, Agda and the names check; the README's section of the paper's
-results and their names; a release procedure with its citation file; and the
-exit check and the pre-push hook, with their patterns read from a file
-outside the repository.  A template holds no tool: every check is a pinned
-command.
+`templates/companion/`: the start of a paper's Agda companion.  An Agda library whose flake pins the released libraries it builds on; a flake that pins this repository's tools at a tag; a `Makefile` whose `check` runs the options check, Agda and the names check; the README's section of the paper's results and their names; a release procedure with its citation file; and the exit check and the pre-push hook, with their patterns read from a file outside the repository.  A template holds no tool: every check is a pinned command.
 
-**What it starts from**.  The layout of ualib/agda-deans-problem at
-`v0.1.1` (its flake, `Makefile`, README and `CONTRIBUTING.md`), and the
-`RELEASING.md` of ualib/agda-lattices at commit `d44e816`.
+**What it starts from**.  The layout of ualib/agda-deans-problem at `v0.1.1` (its flake, `Makefile`, README and `CONTRIBUTING.md`), and the `RELEASING.md` of ualib/agda-lattices at commit `d44e816`.
 
 **Dependencies**: M2-1, M2-2, M3-1, M4-2, M4-3.
 
@@ -893,16 +726,11 @@ Acceptance criteria are as follows:
 
 ---
 
-### Issue M7-2: The paper's template
+### Issue M7-2: The paper's template (#18)
 
 **Labels**: `milestone-7-templates`, `tool`
 
-`templates/paper/`: the start of a paper's repository.  LaTeX with its Nix
-build, every TeX Live package named; two versions from one source, a full
-one and a short one, by a switch; the claims inventory, with the tables the
-generator writes (M5-2) and checks wired into `make test`; and the check of
-a dependency figure (M6-2).  The build is shown to read nothing outside the
-tree and the Nix store, from TeX's own record of the files it read.
+`templates/paper/`: the start of a paper's repository.  LaTeX with its Nix build, every TeX Live package named; two versions from one source, a full one and a short one, by a switch; the claims inventory, with the tables the generator writes (M5-2) and checks wired into `make test`; and the check of a dependency figure (M6-2).  The build is shown to read nothing outside the tree and the Nix store, from TeX's own record of the files it read.
 
 **Dependencies**: M5-2, M6-2.
 
@@ -913,21 +741,11 @@ Acceptance criteria are as follows:
 
 ---
 
-### Issue M7-3: The review's issue templates
+### Issue M7-3: The review's issue templates (#19)
 
-**Labels**: `milestone-7-templates`, `documentation`
+**Labels**: `documentation`, `milestone-7-templates`
 
-The issue templates of a paper's review, in both templates'
-`.github/ISSUE_TEMPLATE/`: a proofreading checklist for each section of the
-paper, with seven boxes for the whole text (grammar and spelling, word
-choice, cross-references, accuracy against the sources, the correctness of
-each proof, figures and displays, and the short version's pages) and three
-criteria (every box ticked, every finding fixed or answered, the commit read
-recorded); a pass by a reader new to the paper, who reads every proof against
-the Agda statement the tables name for it; an expert's reading of marked
-passages; a check of the literature, recording the searches behind each
-claim that something is new; and the declarations a journal asks for at
-submission.
+The issue templates of a paper's review, in both templates' `.github/ISSUE_TEMPLATE/`: a proofreading checklist for each section of the paper, with seven boxes for the whole text (grammar and spelling, word choice, cross-references, accuracy against the sources, the correctness of each proof, figures and displays, and the short version's pages) and three criteria (every box ticked, every finding fixed or answered, the commit read recorded); a pass by a reader new to the paper, who reads every proof against the Agda statement the tables name for it; an expert's reading of marked passages; a check of the literature, recording the searches behind each claim that something is new; and the declarations a journal asks for at submission.
 
 **Dependencies**: M7-1, M7-2.
 
@@ -935,8 +753,6 @@ Acceptance criteria are as follows:
 
 +  [ ] Each template is a GitHub issue form or template that renders, and a repository made from either template offers them.
 +  [ ] The proofreading checklist's boxes and criteria are those above.
-
----
 
 <!-- END GENERATED: milestone-7 -->
 
@@ -950,5 +766,5 @@ regions and must never be stripped from a title on GitHub.
 
 <!-- BEGIN GENERATED: unplanned -->
 
-_(no organically-filed issues; every issue on GitHub carries an `[MN-k]` planning prefix)_
+_(no organically-filed issues; every issue on GitHub carries a `[MN-k]` planning prefix)_
 <!-- END GENERATED: unplanned -->
